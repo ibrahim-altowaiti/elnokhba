@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شركة النخبة للتوظيف | نصنع مستقبلك المهني ونربط الكفاءات بالفرص</title>
+    <meta name="description" content="شركة النخبة للتوظيف والاستشارات الموارد البشرية - نربط أفضل الكفاءات بأرقى الشركات والمؤسسات في المنطقة.">
+    <meta name="keywords" content="توظيف, موارد بشرية, وظائف, استشارات مهنية, سيرة ذاتية, استقطاب كفاءات, شركة النخبة">
+    
+    <!-- Google Fonts: Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            DEFAULT: '#0B1B3D',
+                            light: '#162C5B',
+                            dark: '#060F24',
+                        },
+                        gold: {
+                            DEFAULT: '#D4AF37',
+                            light: '#F3D266',
+                            dark: '#B59020',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #FAFAFA;
+            color: #1E293B;
+        }
+        /* Smooth Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #0B1B3D; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #D4AF37; }
+        
+        /* Fade In Animation */
+        .fade-in {
+            animation: fadeIn 0.8s ease-in-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Navbar -->
+    <header class="fixed w-full top-0 z-50 bg-navy/95 backdrop-blur-md text-white shadow-lg border-b border-gold/20 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-lg bg-gradient-to-br from-gold to-gold-dark flex items-center justify-center shadow-md group-hover:scale-105 transition">
+                        <i class="fa-solid fa-crown text-navy text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-extrabold tracking-wide text-white leading-none">النخبة <span class="text-gold">للتوظيف</span></h1>
+                        <p class="text-[11px] text-gray-300 tracking-wider mt-1">استشارات الموارد البشرية</p>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-7 font-semibold text-sm">
+                    <a href="#home" class="hover:text-gold transition">الرئيسية</a>
+                    <a href="#about" class="hover:text-gold transition">من نحن</a>
+                    <a href="#services" class="hover:text-gold transition">خدماتنا</a>
+                    <a href="#jobs" class="hover:text-gold transition">الوظائف</a>
+                    <a href="#employers" class="hover:text-gold transition">أصحاب الشركات</a>
+                    <a href="#contact" class="hover:text-gold transition">تواصل معنا</a>
+                </nav>
+
+                <!-- Auth & Action Buttons -->
+                <div class="hidden md:flex items-center gap-3">
+                    <button onclick="openModal('authModal')" class="text-sm font-semibold px-4 py-2 rounded-lg border border-gold/50 text-gold hover:bg-gold hover:text-navy transition">
+                        <i class="fa-regular fa-user ml-1"></i> دخول / تسجيل
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button onclick="toggleMobileMenu()" class="md:hidden text-2xl text-gold focus:outline-none">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-navy-dark border-t border-gold/20 px-4 pt-3 pb-5 space-y-3">
+            <a href="#home" onclick="toggleMobileMenu()" class="block py-2 hover:text-gold border-b border-gray-800">الرئيسية</a>
+            <a href="#about" onclick="toggleMobileMenu()" class="block py-2 hover:text-gold border-b border-gray-800">من نحن</a>
+            <a href="#services" onclick="toggleMobileMenu()" class="block py-2 hover:text-gold border-b border-gray-800">خدماتنا</a>
+            <a href="#jobs" onclick="toggleMobileMenu()" class="block py-2 hover:text-gold border-b border-gray-800">الوظائف</a>
+            <a href="#employers" onclick="toggleMobileMenu()" class="block py-2 hover:text-gold border-b border-gray-800">أصحاب الشركات</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="block py-2 hover:text-gold border-b border-gray-800">تواصل معنا</a>
+            <button onclick="openModal('authModal'); toggleMobileMenu();" class="w-full mt-2 py-2.5 bg-gold text-navy font-bold rounded-lg">تسجيل الدخول / إنشاء حساب</button>
+        </div>
+    </header>
+
+    <!-- 1. Hero Section (الصفحة الرئيسية) -->
+    <section id="home" class="relative pt-32 pb-24 lg:pt-44 lg:pb-32 bg-navy text-white overflow-hidden">
+        <!-- Subtle Background Pattern & Image Overlay -->
+        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1920&q=80')] bg-cover bg-center opacity-15"></div>
+        <div class="absolute inset-0 bg-gradient-to-l from-navy via-navy/95 to-navy/80"></div>
+        
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-7 fade-in">
+                    <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold/15 border border-gold/40 text-gold text-sm font-semibold mb-6">
+                        <i class="fa-solid fa-star text-xs"></i> الخيار الأول للتوظيف التنفيذي واستشارات الموارد البشرية
+                    </span>
+                    <h2 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight mb-6">
+                        نصنع مستقبلك المهني ونربط <span class="text-transparent bg-clip-text bg-gradient-to-l from-gold to-gold-light">الكفاءات بالفرص</span>
+                    </h2>
+                    <p class="text-lg text-gray-300 leading-relaxed mb-8 max-w-2xl">
+                        نحن في شركة النخبة للتوظيف نؤمن بأن رأس المال البشري هو المحرك الأساسي لنجاح المؤسسات. نقدم حلول توظيف ذكية واستشارات مهنية متكاملة تصنع الفارق للباحثين عن عمل وأصحاب الشركات.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#jobs" class="px-8 py-4 rounded-xl bg-gradient-to-l from-gold to-gold-dark text-navy font-bold text-lg shadow-lg shadow-gold/20 hover:scale-105 transition flex items-center gap-2">
+                            <i class="fa-solid fa-magnifying-glass"></i> ابحث عن وظيفة
+                        </a>
+                        <a href="#employers" class="px-8 py-4 rounded-xl bg-white/10 backdrop-blur-sm border border-white/30 text-white font-bold text-lg hover:bg-white hover:text-navy transition flex items-center gap-2">
+                            <i class="fa-solid fa-briefcase"></i> وظّف معنا
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Stats Card -->
+                <div class="lg:col-span-5 fade-in">
+                    <div class="grid grid-cols-2 gap-4 bg-white/5 backdrop-blur-md p-6 rounded-2xl border border-gold/20 shadow-2xl">
+                        <div class="bg-navy-light/80 p-5 rounded-xl border border-white/10 text-center">
+                            <div class="text-3xl font-extrabold text-gold mb-1">+12,500</div>
+                            <div class="text-sm text-gray-300">مرشح تم توظيفهم</div>
+                        </div>
+                        <div class="bg-navy-light/80 p-5 rounded-xl border border-white/10 text-center">
+                            <div class="text-3xl font-extrabold text-gold mb-1">+850</div>
+                            <div class="text-sm text-gray-300">شركة ومؤسسة شريكة</div>
+                        </div>
+                        <div class="bg-navy-light/80 p-5 rounded-xl border border-white/10 text-center">
+                            <div class="text-3xl font-extrabold text-gold mb-1">98%</div>
+                            <div class="text-sm text-gray-300">نسبة رضا العملاء</div>
+                        </div>
+                        <div class="bg-navy-light/80 p-5 rounded-xl border border-white/10 text-center">
+                            <div class="text-3xl font-extrabold text-gold mb-1">+15</div>
+                            <div class="text-sm text-gray-300">عاماً من الخبرة</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. About Us (صفحة من نحن) -->
+    <section id="about" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=1000&q=80" alt="فريق النخبة للتوظيف" class="rounded-2xl shadow-2xl w-full object-cover h-[450px]">
+                    <div class="absolute -bottom-6 -left-6 bg-navy text-white p-6 rounded-xl shadow-xl border-r-4 border-gold hidden sm:block">
+                        <p class="text-gold font-bold text-2xl">ريادة وتميز</p>
+                        <p class="text-sm text-gray-300 mt-1">معايير عالمية في استقطاب المواهب</p>
+                    </div>
+                </div>
+
+                <div>
+                    <span class="text-gold font-bold tracking-wider text-sm uppercase">من نحن</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-navy mt-2 mb-6">شريككم الاستراتيجي لبناء فرق عمل استثنائية</h2>
+                    <p class="text-gray-600 leading-relaxed mb-8">
+                        تأسست <strong>شركة النخبة للتوظيف</strong> لتكون جسراً موثوقاً يجمع بين الطموحات المهنية للكفاءات المتميزة واحتياجات النمو لدى كبرى الشركات والمؤسسات. نعتمد على أحدث منهجيات التقييم والتحليل لضمان التوافق الثقافي والمهني المثالي.
+                    </p>
+
+                    <div class="space-y-5">
+                        <div class="flex gap-4 items-start">
+                            <div class="w-12 h-12 rounded-xl bg-navy/5 text-gold flex items-center justify-center text-xl shrink-0">
+                                <i class="fa-solid fa-eye"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-navy text-lg">رؤيتنا</h3>
+                                <p class="text-gray-600 text-sm">أن نكون الشركة الرائدة والأكثر موثوقية في مجال التوظيف والاستشارات المهنية على مستوى المنطقة.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 items-start">
+                            <div class="w-12 h-12 rounded-xl bg-navy/5 text-gold flex items-center justify-center text-xl shrink-0">
+                                <i class="fa-solid fa-bullseye"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-navy text-lg">رسالتنا</h3>
+                                <p class="text-gray-600 text-sm">تمكين الأفراد من تحقيق طموحاتهم الوظيفية، ودعم المؤسسات بأفضل الكفاءات البشرية لتعزيز تنافسيتها.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 items-start">
+                            <div class="w-12 h-12 rounded-xl bg-navy/5 text-gold flex items-center justify-center text-xl shrink-0">
+                                <i class="fa-solid fa-gem"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-navy text-lg">قيمنا</h3>
+                                <p class="text-gray-600 text-sm">الشفافية، الاحترافية، السرية التامة، الابتكار، والشراكة المستدامة.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Services (صفحة خدماتنا) -->
+    <section id="services" class="py-24 bg-slate-50 border-y border-gray-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-gold font-bold text-sm">خدماتنا الاحترافية</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-navy mt-2 mb-4">حلول متكاملة للموارد البشرية والتوظيف</h2>
+                <p class="text-gray-600">نقدم باقة من الخدمات المصممة بعناية لتلبية احتياجات الشركات والباحثين عن عمل وفق أعلى معايير الجودة.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl border border-gray-100 hover:border-gold/50 transition duration-300 group">
+                    <div class="w-14 h-14 rounded-xl bg-navy text-gold flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-user-tie"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-navy mb-3">التوظيف واستقطاب الكفاءات</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">البحث الدقيق عن الكفاءات التنفيذية والتخصصية عبر قاعدة بيانات واسعة وتقييم شامل للمهارات والخبرات.</p>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl border border-gray-100 hover:border-gold/50 transition duration-300 group">
+                    <div class="w-14 h-14 rounded-xl bg-navy text-gold flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-building"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-navy mb-3">التوظيف للشركات والمؤسسات</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">إدارة عمليات التوظيف الجماعي والمشاريع الكبرى للشركات مع ضمان سرعة الإنجاز ودقة الاختيار.</p>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl border border-gray-100 hover:border-gold/50 transition duration-300 group">
+                    <div class="w-14 h-14 rounded-xl bg-navy text-gold flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-compass"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-navy mb-3">الاستشارات المهنية</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">جلسات توجيه فردية لرسم المسار المهني، التحضير للمقابلات الشخصية، واستراتيجيات الانتقال الوظيفي.</p>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl border border-gray-100 hover:border-gold/50 transition duration-300 group">
+                    <div class="w-14 h-14 rounded-xl bg-navy text-gold flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-file-signature"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-navy mb-3">إعداد السير الذاتية</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">كتابة وتصميم سير ذاتية احترافية متوافقة مع أنظمة تتبع المتقدمين (ATS) وتبرز نقاط قوتك بفعالية.</p>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl border border-gray-100 hover:border-gold/50 transition duration-300 group">
+                    <div class="w-14 h-14 rounded-xl bg-navy text-gold flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-navy mb-3">التدريب والتطوير الوظيفي</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">برامج تدريبية متخصصة لتطوير المهارات القيادية والإدارية والتقنية لرفع كفاءة الموظفين والباحثين.</p>
+                </div>
+
+                <!-- Service CTA Card -->
+                <div class="bg-gradient-to-br from-navy to-navy-dark text-white p-8 rounded-2xl shadow-lg flex flex-col justify-center items-start">
+                    <h3 class="text-2xl font-bold text-gold mb-3">هل تحتاج استشارة مخصصة؟</h3>
+                    <p class="text-gray-300 text-sm leading-relaxed mb-6">فريقنا من خبراء الموارد البشرية جاهز لمساعدتك في تصميم الحل الأنسب لمؤسستك أو مسارك المهني.</p>
+                    <a href="#contact" class="px-6 py-3 rounded-xl bg-gold text-navy font-bold text-sm hover:bg-gold-light transition">تواصل معنا الآن</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Jobs Section (صفحة الوظائف) -->
+    <section id="jobs" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-gold font-bold text-sm">فرص العمل المتاحة</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-navy mt-2 mb-4">أحدث الوظائف لدى كبرى الشركات</h2>
+                <p class="text-gray-600">ابحث عن الوظيفة التي تناسب مهاراتك وطموحاتك وقدّم طلبك بسهولة وسرية تامة.</p>
+            </div>
+
+            <!-- Search & Filters -->
+            <div class="bg-slate-50 p-6 rounded-2xl border border-gray-200 mb-10 shadow-sm">
+                <div class="grid md:grid-cols-4 gap-4">
+                    <div class="md:col-span-2 relative">
+                        <i class="fa-solid fa-magnifying-glass absolute right-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                        <input type="text" id="jobSearch" onkeyup="filterJobs()" placeholder="ابحث بالمسمى الوظيفي أو الكلمات المفتاحية..." class="w-full pr-11 pl-4 py-3 rounded-xl border border-gray-300 focus:border-gold focus:ring-2 focus:ring-gold/20 outline-none bg-white">
+                    </div>
+                    <div>
+                        <select id="cityFilter" onchange="filterJobs()" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-gold outline-none bg-white">
+                            <option value="all">جميع المدن</option>
+                            <option value="صنعاء">صنعاء</option>
+                            <option value="الرياض">الرياض</option>
+                            <option value="دبي">دبي</option>
+                            <option value="جدة">جدة</option>
+                            <option value="عن بُعد">عن بُعد</option>
+                        </select>
+                    </div>
+                    <div>
+                        <select id="categoryFilter" onchange="filterJobs()" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-gold outline-none bg-white">
+                            <option value="all">جميع التخصصات</option>
+                            <option value="تقنية المعلومات">تقنية المعلومات</option>
+                            <option value="الإدارة والموارد البشرية">الإدارة والموارد البشرية</option>
+                            <option value="المالية والمحاسبة">المالية والمحاسبة</option>
+                            <option value="التسويق والمبيعات">التسويق والمبيعات</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Jobs Grid -->
+            <div id="jobsContainer" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Populated dynamically by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Employers Section (صفحة أصحاب الشركات) -->
+    <section id="employers" class="py-24 bg-navy text-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-5">
+                    <span class="text-gold font-bold text-sm">لأصحاب الشركات والمؤسسات</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold mt-2 mb-6 leading-tight">استقطب أفضل الكفاءات لتنمية أعمالك</h2>
+                    <p class="text-gray-300 leading-relaxed mb-8">
+                        وفر وقتك وجهدك واترك مهمة البحث والتقييم لخبرائنا. أرسل لنا متطلباتك الوظيفية وسنقوم بترشيح أفضل الكفاءات المؤهلة خلال وقت قياسي.
+                    </p>
+                    <ul class="space-y-4 text-sm text-gray-200">
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-circle-check text-gold"></i> فرز وتقييم دقيق للمرشحين</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-circle-check text-gold"></i> ضمان استبدال المرشح خلال فترة التجربة</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-circle-check text-gold"></i> تقارير دورية وسرية تامة لبيانات الشركة</li>
+                    </ul>
+                </div>
+
+                <div class="lg:col-span-7">
+                    <form onsubmit="handleFormSubmit(event, 'تم استلام طلب التوظيف بنجاح! سيتواصل معك مستشار الموارد البشرية قريباً.')" class="bg-white text-slate-800 p-8 rounded-2xl shadow-2xl">
+                        <h3 class="text-2xl font-bold text-navy mb-6">نموذج طلب موظفين</h3>
+                        <div class="grid sm:grid-cols-2 gap-4 mb-4">
+                            <div>
+                                <label class="block text-sm font-semibold mb-1.5">اسم الشركة / المؤسسة</label>
+                                <input type="text" required placeholder="مثال: شركة الأفق القابضة" class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:border-gold outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold mb-1.5">اسم مسؤول التواصل</label>
+                                <input type="text" required placeholder="الاسم الكامل" class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:border-gold outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold mb-1.5">البريد الإلكتروني الرسمي</label>
+                                <input type="email" required placeholder="hr@company.com" class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:border-gold outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold mb-1.5">رقم الهاتف</label>
+                                <input type="tel" required placeholder="+967 ..." class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:border-gold outline-none">
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-sm font-semibold mb-1.5">المسميات الوظيفية المطلوبة وعددها</label>
+                            <input type="text" required placeholder="مثال: مدير مالي (1)، مطور برمجيات (2)" class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:border-gold outline-none">
+                        </div>
+                        <div class="mb-6">
+                            <label class="block text-sm font-semibold mb-1.5">تفاصيل إضافية عن الاحتياج الوظيفي</label>
+                            <textarea rows="3" required placeholder="اذكر سنوات الخبرة المطلوبة، المدينة، أو أي متطلبات خاصة..." class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:border-gold outline-none"></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-3.5 rounded-xl bg-navy text-gold font-bold hover:bg-navy-light transition shadow-lg">إرسال طلب التوظيف</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Contact Section (صفحة التواصل) -->
+    <section id="contact" class="py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-gold font-bold text-sm">تواصل معنا</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-navy mt-2 mb-4">نحن هنا للإجابة عن جميع استفساراتكم</h2>
+                <p class="text-gray-600">يسعدنا تواصلك معنا عبر الهاتف، البريد الإلكتروني، أو زيارة مقرنا الرئيسي.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-8">
+                <!-- Contact Info & Map -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 space-y-5">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-navy text-gold flex items-center justify-center text-lg shrink-0"><i class="fa-solid fa-phone"></i></div>
+                            <div>
+                                <p class="text-xs text-gray-500 font-semibold">رقم الهاتف</p>
+                                <p class="font-bold text-navy" dir="ltr">+967 1 234 567</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-navy text-gold flex items-center justify-center text-lg shrink-0"><i class="fa-solid fa-envelope"></i></div>
+                            <div>
+                                <p class="text-xs text-gray-500 font-semibold">البريد الإلكتروني</p>
+                                <p class="font-bold text-navy">info@elnokhba-hr.com</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-navy text-gold flex items-center justify-center text-lg shrink-0"><i class="fa-solid fa-location-dot"></i></div>
+                            <div>
+                                <p class="text-xs text-gray-500 font-semibold">العنوان</p>
+                                <p class="font-bold text-navy">برج النخبة للأعمال، شارع الستين، صنعاء</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Map Embed -->
+                    <div class="rounded-2xl overflow-hidden shadow-sm border border-gray-200 h-60">
+                        <iframe src="https://maps.google.com/maps?q=Sanaa%20Yemen&t=&z=13&ie=UTF8&iwloc=&output=embed" class="w-full h-full border-0" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="lg:col-span-7">
+                    <form onsubmit="handleFormSubmit(event, 'شكراً لتواصلك معنا! تم استلام رسالتك وسيتم الرد عليك في أقرب وقت.')" class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 h-full flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-2xl font-bold text-navy mb-6">أرسل لنا رسالة</h3>
+                            <div class="grid sm:grid-cols-2 gap-4 mb-4">
+                                <div>
+                                    <label class="block text-sm font-semibold mb-1.5">الاسم الكامل</label>
+                                    <input type="text" required placeholder="أدخل اسمك" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-gold outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold mb-1.5">البريد الإلكتروني</label>
+                                    <input type="email" required placeholder="name@example.com" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-gold outline-none">
+                                </div>
+                            </div>
+                            <div class="mb-4">
+                                <label class="block text-sm font-semibold mb-1.5">الموضوع</label>
+                                <input type="text" required placeholder="استفسار عام / استشارة مهنية / شكوى واقتراح" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-gold outline-none">
+                            </div>
+                            <div class="mb-6">
+                                <label class="block text-sm font-semibold mb-1.5">الرسالة</label>
+                                <textarea rows="5" required placeholder="اكتب رسالتك هنا..." class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-gold outline-none"></textarea>
+                            </div>
+                        </div>
+                        <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-l from-gold to-gold-dark text-navy font-bold hover:opacity-95 transition shadow-md">إرسال الرسالة</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-navy-dark text-gray-300 pt-16 pb-8 border-t border-gold/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-10 pb-12 border-b border-gray-800">
+                <div class="md:col-span-2">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-lg bg-gold flex items-center justify-center"><i class="fa-solid fa-crown text-navy"></i></div>
+                        <span class="text-xl font-extrabold text-white">شركة النخبة <span class="text-gold">للتوظيف</span></span>
+                    </div>
+                    <p class="text-sm text-gray-400 leading-relaxed max-w-md mb-6">شريككم الموثوق في استقطاب الكفاءات وتقديم الاستشارات المهنية وحلول الموارد البشرية المتكاملة وفق أعلى المعايير العالمية.</p>
+                    <div class="flex gap-3">
+                        <a href="#" class="w-9 h-9 rounded-lg bg-white/5 hover:bg-gold hover:text-navy flex items-center justify-center transition"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-lg bg-white/5 hover:bg-gold hover:text-navy flex items-center justify-center transition"><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-lg bg-white/5 hover:bg-gold hover:text-navy flex items-center justify-center transition"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-lg bg-white/5 hover:bg-gold hover:text-navy flex items-center justify-center transition"><i class="fa-brands fa-facebook-f"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4">روابط سريعة</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#home" class="hover:text-gold transition">الرئيسية</a></li>
+                        <li><a href="#about" class="hover:text-gold transition">من نحن</a></li>
+                        <li><a href="#services" class="hover:text-gold transition">خدماتنا</a></li>
+                        <li><a href="#jobs" class="hover:text-gold transition">الوظائف المتاحة</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4">الأمان والخصوصية</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-shield-halved text-gold"></i> حماية مشفرة لبيانات المستخدمين</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-lock text-gold"></i> سرية تامة للسير الذاتية</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-bolt text-gold"></i> أداء سريع ومتجاوب</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-8 text-center text-xs text-gray-500">
+            برمجه وتطوير المهندس :ابراهيم التويتي © 2026
+            </div>
+            <div class="pt-8 text-center text-xs text-gray-500">
+            للتواصل 776958037
+            </div>
+        </div>
+    </footer>
+
+    <!-- Job Details & Apply Modal -->
+    <div id="jobModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto relative">
+            <button onclick="closeModal('jobModal')" class="absolute left-5 top-5 text-gray-400 hover:text-navy text-xl"><i class="fa-solid fa-xmark"></i></button>
+            <span id="modalCategory" class="text-xs font-bold px-3 py-1 rounded-full bg-gold/20 text-navy"></span>
+            <h3 id="modalTitle" class="text-2xl font-extrabold text-navy mt-3"></h3>
+            <p id="modalMeta" class="text-sm text-gray-500 mt-1 mb-5"></p>
+            <div class="border-y border-gray-100 py-4 mb-5">
+                <h4 class="font-bold text-navy mb-2">الوصف الوظيفي والمتطلبات:</h4>
+                <p id="modalDesc" class="text-gray-600 text-sm leading-relaxed"></p>
+            </div>
+            <form onsubmit="handleFormSubmit(event, 'تم إرسال طلب التقديم بنجاح! نتمنى لك التوفيق.'); closeModal('jobModal');" class="space-y-4">
+                <h4 class="font-bold text-navy">تقديم طلب سريع للوظيفة</h4>
+                <input type="text" required placeholder="الاسم الكامل" class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:border-gold outline-none text-sm">
+                <input type="email" required placeholder="البريد الإلكتروني" class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:border-gold outline-none text-sm">
+                <input type="file" required accept=".pdf,.doc,.docx" class="w-full text-sm text-gray-500 file:ml-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-navy file:text-gold file:font-bold">
+                <button type="submit" class="w-full py-3 rounded-xl bg-navy text-gold font-bold hover:bg-navy-light transition">قدّم الآن</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Auth Modal (تسجيل الدخول / إنشاء حساب) -->
+    <div id="authModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-8 shadow-2xl relative">
+            <button onclick="closeModal('authModal')" class="absolute left-5 top-5 text-gray-400 hover:text-navy text-xl"><i class="fa-solid fa-xmark"></i></button>
+            <div class="text-center mb-6">
+                <div class="w-12 h-12 rounded-xl bg-navy text-gold flex items-center justify-center text-xl mx-auto mb-3"><i class="fa-solid fa-user-shield"></i></div>
+                <h3 class="text-2xl font-extrabold text-navy">حساب الباحث عن عمل</h3>
+                <p class="text-xs text-gray-500 mt-1">سجّل دخولك لمتابعة طلبات التوظيف وتحديث سيرتك الذاتية</p>
+            </div>
+            <div class="flex bg-slate-100 p-1 rounded-xl mb-6 text-sm font-bold">
+                <button onclick="switchAuthTab('login')" id="tabLogin" class="flex-1 py-2 rounded-lg bg-white text-navy shadow-sm">تسجيل الدخول</button>
+                <button onclick="switchAuthTab('register')" id="tabRegister" class="flex-1 py-2 rounded-lg text-gray-500">إنشاء حساب</button>
+            </div>
+            <form id="authForm" onsubmit="handleFormSubmit(event, 'تمت العملية بنجاح! مرحباً بك في شركة النخبة للتوظيف.'); closeModal('authModal');" class="space-y-4">
+                <input id="authName" type="text" placeholder="الاسم الكامل" class="hidden w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:border-gold outline-none text-sm">
+                <input type="email" required placeholder="البريد الإلكتروني" class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:border-gold outline-none text-sm">
+                <input type="password" required placeholder="كلمة المرور" class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:border-gold outline-none text-sm">
+                <button type="submit" id="authSubmitBtn" class="w-full py-3 rounded-xl bg-navy text-gold font-bold hover:bg-navy-light transition">دخول</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        const jobsData = [
+            {
+                id: 1,
+                title: "مدير موارد بشرية أول",
+                city: "الرياض",
+                category: "الإدارة والموارد البشرية",
+                type: "دوام كامل",
+                salary: "راتب مجزي + حوافز",
+                desc: "نبحث عن مدير موارد بشرية بخبرة لا تقل عن 7 سنوات لقيادة استراتيجيات الاستقطاب والتطوير التنظيمي وبناء ثقافة عمل محفزة داخل المؤسسة."
+            },
+            {
+                id: 2,
+                title: "مهندس برمجيات Full-Stack",
+                city: "عن بُعد",
+                category: "تقنية المعلومات",
+                type: "دوام كامل",
+                salary: "تنافسي جداً",
+                desc: "مطلوب مطور ويب محترف متمكن من تقنيات React و Node.js وقواعد البيانات الحديثة للعمل على تطوير منصات رقمية عالية الأداء."
+            },
+            {
+                id: 3,
+                title: "مدير مالي (CFO)",
+                city: "دبي",
+                category: "المالية والمحاسبة",
+                type: "دوام كامل",
+                salary: "باقة تنفيذية متكاملة",
+                desc: "إدارة التخطيط المالي، التحليل الاستثماري، والميزانيات السنوية لمجموعة استثمارية رائدة. يُشترط وجود شهادة مهنية مثل CPA أو CFA."
+            },
+            {
+                id: 4,
+                title: "أخصائي تسويق رقمي",
+                city: "صنعاء",
+                category: "التسويق والمبيعات",
+                type: "دوام كامل",
+                salary: "يحدد بعد المقابلة",
+                desc: "إدارة الحملات الإعلانية عبر منصات التواصل الاجتماعي وتحسين محركات البحث (SEO) وزيادة معدلات التحويل والمبيعات."
+            },
+            {
+                id: 5,
+                title: "محاسب مالي أول",
+                city: "جدة",
+                category: "المالية والمحاسبة",
+                type: "دوام كامل",
+                salary: "راتب مجزي + تأمين طبي",
+                desc: "إعداد التقارير المالية الدورية ومراجعة القيود المحاسبية وضمان الامتثال للمعايير المحاسبية الدولية."
+            },
+            {
+                id: 6,
+                title: "محلل بيانات وأعمال",
+                city: "صنعاء",
+                category: "تقنية المعلومات",
+                type: "هجين",
+                salary: "تنافسي",
+                desc: "تحليل البيانات التشغيلية وإعداد لوحات المعلومات (Dashboards) باستخدام Power BI و SQL لدعم اتخاذ القرار الإداري."
+            }
+        ];
+
+        function renderJobs(list) {
+            const container = document.getElementById('jobsContainer');
+            if (list.length === 0) {
+                container.innerHTML = `<div class="col-span-full text-center py-12 text-gray-500">لا توجد وظائف مطابقة لخيارات البحث الحالية.</div>`;
+                return;
+            }
+            container.innerHTML = list.map(job => `
+                <div class="bg-white rounded-2xl p-6 border border-gray-200 hover:border-gold hover:shadow-xl transition flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-xs font-bold px-3 py-1 rounded-full bg-navy/5 text-navy">${job.category}</span>
+                            <span class="text-xs font-semibold text-gold-dark"><i class="fa-regular fa-clock ml-1"></i>${job.type}</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-navy mb-2">${job.title}</h3>
+                        <p class="text-sm text-gray-500 mb-4"><i class="fa-solid fa-location-dot text-gold ml-1"></i> ${job.city} &nbsp;|&nbsp; <i class="fa-solid fa-wallet text-gold ml-1"></i> ${job.salary}</p>
+                        <p class="text-sm text-gray-600 line-clamp-2 mb-6">${job.desc}</p>
+                    </div>
+                    <button onclick="openJobModal(${job.id})" class="w-full py-2.5 rounded-xl bg-navy text-gold font-bold hover:bg-navy-light transition text-sm">
+                        عرض التفاصيل وقدّم الآن
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function filterJobs() {
+            const search = document.getElementById('jobSearch').value.toLowerCase();
+            const city = document.getElementById('cityFilter').value;
+            const category = document.getElementById('categoryFilter').value;
+
+            const filtered = jobsData.filter(job => {
+                const matchSearch = job.title.toLowerCase().includes(search) || job.desc.toLowerCase().includes(search);
+                const matchCity = city === 'all' || job.city === city;
+                const matchCategory = category === 'all' || job.category === category;
+                return matchSearch && matchCity && matchCategory;
+            });
+            renderJobs(filtered);
+        }
+
+        function openJobModal(id) {
+            const job = jobsData.find(j => j.id === id);
+            document.getElementById('modalCategory').innerText = job.category;
+            document.getElementById('modalTitle').innerText = job.title;
+            document.getElementById('modalMeta').innerText = `${job.city} • ${job.type} • ${job.salary}`;
+            document.getElementById('modalDesc').innerText = job.desc;
+            openModal('jobModal');
+        }
+
+        function openModal(id) {
+            document.getElementById(id).classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        }
+
+        function switchAuthTab(tab) {
+            const isRegister = tab === 'register';
+            document.getElementById('authName').classList.toggle('hidden', !isRegister);
+            document.getElementById('authName').required = isRegister;
+            document.getElementById('authSubmitBtn').innerText = isRegister ? 'إنشاء حساب' : 'دخول';
+            document.getElementById('tabLogin').className = isRegister ? 'flex-1 py-2 rounded-lg text-gray-500' : 'flex-1 py-2 rounded-lg bg-white text-navy shadow-sm';
+            document.getElementById('tabRegister').className = isRegister ? 'flex-1 py-2 rounded-lg bg-white text-navy shadow-sm' : 'flex-1 py-2 rounded-lg text-gray-500';
+        }
+
+        function handleFormSubmit(e, message) {
+            e.preventDefault();
+            alert(message);
+            e.target.reset();
+        }
+
+        // Initial Render
+        renderJobs(jobsData);
+    </script>
+</body>
+</html>
